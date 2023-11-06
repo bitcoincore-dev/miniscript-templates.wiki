@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+#
+for f in $(ls *.mediawiki)
+do
+    command -v docker >/dev/null && docker run --rm --volume "`pwd`:/data" --user `id -u`:`id -g` pandoc/latex:2.6 --preserve-tabs --ascii --from=mediawiki --to=html $f | sed 's/__NOTOC__//' > $(sed 's/mediawiki/html/g' <<< $f) || echo "install docker"
+    command -v docker >/dev/null && docker run --rm --volume "`pwd`:/data" --user `id -u`:`id -g` pandoc/latex:2.6 --preserve-tabs --ascii --from=mediawiki --to=markdown $f | sed 's/__NOTOC__//' > $(sed 's/mediawiki/md/g' <<< $f) || echo "install docker"
+done

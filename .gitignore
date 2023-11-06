@@ -1,0 +1,6 @@
+*.html
+*.patch
+*.md
+
+## MacOS
+**.DS_Store
